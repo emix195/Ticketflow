@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista zgłoszeń | TicketFlow{% endblock %}
+
+{% block content %}
+<div class="page-grid">
+    <aside class="card filter-card">
+        <h2>Filtry</h2>
+
+        <form method="get" class="filter-form">
+            <label for="status">Status</label>
+            <select name="status" id="status" class="form-select">
+                <option value="">Wszystkie</option>
+                {% for value, label in status_choices %}
+                    <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="category">Kategoria</label>
+            <select name="category" id="category" class="form-select">
+                <option value="">Wszystkie</option>
+                {% for value, label in category_choices %}
+                    <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="priority">Priorytet</label>
+            <select name="priority" id="priority" class="form-select">
+                <option value="">Wszystkie</option>
+                {% for value, label in priority_choices %}
+                    <option value="{{ value }}" {% if selected_priority == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="btn-primary full-width">Filtruj</button>
+        </form>
+    </aside>
+
+    <section class="content-column">
+        <div class="section-header section-header-row">
+            <div>
+                <h1>Lista zgłoszeń</h1>
+                <p>Widok dostępny tylko dla pracowników.</p>
+            </div>
+        </div>
+
+        {% if tickets %}
+            <div class="ticket-grid">
+                {% for ticket in tickets %}
+                    <a class="ticket-card" href="{% url 'ticket_detail' ticket.id %}">
+                        <div class="ticket-card-top">
+                            <h3>{{ ticket.title }}</h3>
+                            <span class="badge badge-{{ ticket.status }}">{{ ticket.get_status_display }}</span>
+                        </div>
+
+                        <p class="ticket-desc">{{ ticket.description|truncatechars:110 }}</p>
+
+                        <div class="ticket-meta">
+                            <span>{{ ticket.email }}</span>
+                            <span>{{ ticket.get_category_display }}</span>
+                        </div>
+
+                        <div class="ticket-meta">
+                            <span>Priorytet: {{ ticket.get_priority_display }}</span>
+                            <span>{{ ticket.created_at|date:"d.m.Y H:i" }}</span>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card empty-state">
+                <p>Brak zgłoszeń pasujących do filtrów.</p>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

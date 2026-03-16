@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Dodaj zgłoszenie | TicketFlow{% endblock %}
+
+{% block content %}
+<div class="hero-card">
+    <div class="section-header">
+        <h1>Dodaj zgłoszenie</h1>
+        <p>Wypełnij formularz, a zgłoszenie trafi do obsługi.</p>
+    </div>
+
+    <form method="post" class="styled-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-primary">Wyślij zgłoszenie</button>
+    </form>
+</div>
+{% endblock %}

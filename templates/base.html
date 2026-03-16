@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TicketFlow{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'tickets/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrapper nav">
+            <a class="brand" href="/">TicketFlow</a>
+
+            <nav class="nav-links">
+                <a href="/">Dodaj zgłoszenie</a>
+
+                {% if user.is_authenticated and user.is_staff %}
+                    <a href="/tickets/">Lista zgłoszeń</a>
+                    <form method="post" action="{% url 'logout' %}" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="link-button">Wyloguj</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Panel pracownika</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrapper page-content">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert success-alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

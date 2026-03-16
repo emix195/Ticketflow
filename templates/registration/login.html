@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Logowanie | TicketFlow{% endblock %}
+
+{% block content %}
+<div class="card auth-card">
+    <div class="section-header">
+        <h1>Logowanie pracownika</h1>
+        <p>Zaloguj się, aby zobaczyć listę zgłoszeń i zarządzać ich statusem.</p>
+    </div>
+
+    <form method="post" class="styled-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-primary">Zaloguj się</button>
+    </form>
+</div>
+{% endblock %}
